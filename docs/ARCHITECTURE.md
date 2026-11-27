@@ -170,7 +170,8 @@ Small differences to apply when coding (the design is otherwise followed as-is):
 
 ## 6. Security (kept simple but real)
 
-- Passwords hashed with BCrypt; JWT tokens expire after 1 hour.
+- Passwords hashed with BCrypt; JWT tokens expire after 1 hour. The React app keeps the token in `sessionStorage` (cleared when the tab closes) and logs out automatically when the API rejects it.
+- Login gives the same error for an unknown email and a wrong password, so attackers can't discover which emails are registered. Deactivated users get a separate message.
 - `[Authorize(Roles = "...")]` on controllers; customers can only read their **own** data (check `UserId` from the token).
 - Three roles with separation of duties: agents can't approve applications; only admins can.
 - Public registration always creates a `Customer` — the role is never taken from the request. Agents are created only by an Admin.

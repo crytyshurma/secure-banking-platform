@@ -241,3 +241,157 @@ textarea.input {
 .banner-warning { background: #fefce8; border-color: #fef08a; color: #854d0e; }
 .banner-error   { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 .banner-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+.banner-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  padding: 0 24px;
+  background: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.navbar-links {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.navbar-link {
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-weight: 500;
+  white-space: nowrap; /* menu items never wrap onto two lines */
+}
+
+.navbar-link.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+/* On smaller laptop screens, hide the email so the menu and Log out still fit. */
+@media (max-width: 1200px) {
+  .navbar-email { display: none; }
+}
+
+.role-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Login / Register (centred card, no navbar) ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.auth-logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-card .btn {
+  width: 100%;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* ---------- Forms ---------- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header,
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+
+.modal-header { border-bottom: 1px solid var(--color-border); }
+.modal-footer { border-top: 1px solid var(--color-border); justify-content: flex-end; gap: 8px; }
+.modal-body   { padding: 24px; }
+
+.modal-close {
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+/* Table inside a card with no padding, as in the designs */
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}

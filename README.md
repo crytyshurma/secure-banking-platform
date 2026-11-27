@@ -54,6 +54,15 @@ docs/                      Architecture and plan
 - Optional: SQL Server Management Studio, to browse the data
 - Azurite for local Blob Storage (needed from Phase 4)
 
+### 0. Set the local secrets (once per computer)
+Secrets are kept in .NET **user-secrets** (stored in your Windows profile, never in Git):
+```powershell
+dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>" --project backend/BankingApp.Api
+dotnet user-secrets set "AdminSeed:Password" "<admin password: 8+ chars, a letter and a number>" --project backend/BankingApp.Api
+```
+On first start the API creates the admin account **admin@securebank.local** with that password.
+To see the values later: `dotnet user-secrets list --project backend/BankingApp.Api`.
+
 ### 1. Create the database
 ```powershell
 dotnet tool restore
@@ -84,7 +93,7 @@ dotnet test backend/BankingApp.sln
 ## Roadmap
 
 1. Setup — solution, React app, database ✅
-2. Auth & profile
+2. Auth & profile ✅
 3. Products & applications
 4. KYC upload
 5. Notifications

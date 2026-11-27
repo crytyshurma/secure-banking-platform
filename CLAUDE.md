@@ -47,7 +47,14 @@ npm run build
 ## Where things are
 
 - `backend/BankingApp.Api/Models/` — one class per table; enums in `Enums.cs` (stored as text).
-- `backend/BankingApp.Api/Data/AppDbContext.cs` — table configuration and seeded products.
+- `backend/BankingApp.Api/Data/AppDbContext.cs` — table configuration and seeded products. `DbSeeder.cs` creates the first admin from config.
+- `backend/BankingApp.Api/Dtos/` — request/response classes, one file per feature, validated with data annotations.
+- `backend/BankingApp.Api/Services/` — all business logic. Throw `AppException(message, statusCode)` for expected errors; `Middleware/ErrorHandlingMiddleware.cs` turns it into `{ "message": "..." }`.
+- `backend/BankingApp.Api/Helpers/ClaimsPrincipalExtensions.cs` — `User.GetUserId()` reads the id from the JWT.
+- Secrets (`Jwt:Key`, `AdminSeed:Password`) are in user-secrets. Tests use the `Testing` environment and an in-memory database (`BankingApp.Tests/TestData.cs`).
+- `frontend/banking-ui/src/auth/` — `AuthContext` (`useAuth()` → user, login, logout) and `authStorage` (sessionStorage, role home pages).
+- `frontend/banking-ui/src/components/` — `Layout`, `Navbar` (role menus), `ProtectedRoute` (role check), `Modal`, `StatusBadge`.
+- `frontend/banking-ui/src/pages/{customer,agent,admin}/` — one file per screen; `ComingSoonPage` fills menu links for later phases.
 - `frontend/banking-ui/src/index.css` — design tokens and shared styles (buttons, inputs, cards, tables, badges, banners). Reuse these classes instead of writing new CSS.
 - `frontend/banking-ui/src/api/client.js` — the single axios instance; add one `xxxApi.js` file per feature.
 - `frontend/banking-ui/src/components/StatusBadge.jsx` — use for every status pill.

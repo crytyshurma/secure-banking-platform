@@ -66,18 +66,18 @@ Request flow: **Controller → Service → AppDbContext**. Controllers only rece
 
 | Table | Columns | Notes |
 |-------|---------|-------|
-| **Users** | Id, Email (unique), PasswordHash, Role, IsActive, CreatedAt | Role = `Customer`, `Agent` or `Admin`; inactive users can't log in |
+| **Users** | Id, Email (unique), PasswordHash, Role, FullName (nullable), IsActive, CreatedAt | Role = `Customer`, `Agent` or `Admin`; inactive users can't log in. FullName is for staff (shown in ticket chats, e.g. "Neha · SecureBank Support"); customers' names live in CustomerProfiles |
 | **CustomerProfiles** | Id, UserId → Users, FullName, Phone, DateOfBirth, Address, CreatedAt | One profile per customer |
 | **Products** | Id, Name, Type, Description, IsActive | Seeded: Savings Account, Credit Card, Personal Loan, Fixed Deposit; Admin can add/edit |
 | **Applications** | Id, UserId → Users, ProductId → Products, Amount (decimal 18,2, nullable), Status, Remarks, CreatedAt, UpdatedAt | Status = `Submitted` → `UnderReview` → `Approved` / `Rejected` |
-| **KycDocuments** | Id, UserId → Users, DocumentType, FileName, BlobName, Status, CreatedAt | File itself is in Blob Storage; Status = `Pending` / `Verified` / `Rejected` |
-| **Notifications** | Id, UserId → Users, Message, IsRead, CreatedAt | Created when an application is approved/rejected |
+| **KycDocuments** | Id, UserId → Users, DocumentType, FileName, BlobName, Status, Remarks, CreatedAt | File itself is in Blob Storage; Status = `Pending` / `Verified` / `Rejected`; Remarks = rejection reason shown to the customer |
+| **Notifications** | Id, UserId → Users, Message, IsRead, CreatedAt | Created on every application status change (submitted, under review, approved, rejected) and when a KYC document is verified or rejected |
 | **SupportTickets** | Id, UserId → Users (customer), Subject, Status, CreatedAt | Status = `Open` / `Closed` |
 | **TicketMessages** | Id, TicketId → SupportTickets, SenderRole, Message, CreatedAt | The conversation on a ticket |
 
 AI results are **not stored** — they are generated when the agent clicks a button.
 
-**Reference numbers:** applications and tickets show a friendly number in the UI, made from the `Id` — e.g. `APP-0001`, `TKT-0001`. It is formatted in the DTO, so no extra column is needed.
+**Reference numbers:** applications and tickets show a friendly number in the UI, made from the `Id` — `SB-APP-{Id}` (e.g. `SB-APP-10245`) and `TCK-{Id}` (e.g. `TCK-2041`). It is formatted in the DTO, so no extra column is needed.
 
 ```
 Users ─┬─ 1:1 ─ CustomerProfiles
@@ -106,10 +106,11 @@ All routes start with `/api`. Swagger UI at `/swagger` documents them.
 ### Products & Applications
 | Method | Route | Who | Purpose |
 |--------|-------|-----|---------|
-| GET | `/products` | Logged in | List products |
+| GET | `/products` | Logged in | List products (customers see active only; admins see all) |
 | POST | `/applications` | Customer | Apply for a product |
 | GET | `/applications/my` | Customer | My applications and their status |
 | GET | `/applications` | Admin | All applications (filter by status) |
+| GET | `/applications/{id}` | Owner / Admin | One application; for admins it also includes the customer's profile and KYC documents (Application detail page) |
 | PUT | `/applications/{id}/status` | Admin | Set status (UnderReview / Approved / Rejected) + remarks → creates a notification |
 
 ### KYC
@@ -119,13 +120,14 @@ All routes start with `/api`. Swagger UI at `/swagger` documents them.
 | GET | `/kyc/my` | Customer | My uploaded documents |
 | GET | `/kyc` | Admin | All documents (filter by customer or status) |
 | GET | `/kyc/{id}/view` | Owner / Admin | Short-lived (5 min) read-only link to the file |
-| PUT | `/kyc/{id}/status` | Admin | Mark Verified / Rejected |
+| PUT | `/kyc/{id}/status` | Admin | Mark Verified / Rejected (reason required when rejecting) → creates a notification |
 
 ### Notifications
 | Method | Route | Who | Purpose |
 |--------|-------|-----|---------|
 | GET | `/notifications` | Customer | My notifications |
-| PUT | `/notifications/{id}/read` | Customer | Mark as read |
+| PUT | `/notifications/{id}/read` | Customer | Mark one as read |
+| PUT | `/notifications/read-all` | Customer | Mark all as read |
 
 ### Support Tickets
 | Method | Route | Who | Purpose |
@@ -150,12 +152,23 @@ All four call one `AiService` that sends the ticket messages to Azure OpenAI wit
 | Method | Route | Purpose |
 |--------|-------|---------|
 | GET | `/admin/users` | List users (filter by role) |
-| POST | `/admin/agents` | Create an agent account |
+| POST | `/admin/agents` | Create an agent account (full name, email, temporary password) |
 | PUT | `/admin/users/{id}/active` | Activate / deactivate a user |
 | POST | `/products` | Add a product |
 | PUT | `/products/{id}` | Edit a product or set it inactive |
 
-## 5. Security (kept simple but real)
+## 5. UI Designs
+
+Mockups for every screen are in `docs/ui/`, named by screen number (e.g. `07-customer-my-applications.png`). `00-component-sheet-*.png` defines the colours, fonts, spacing, buttons, badges, tables, toasts and dialogs — build these as shared components first, then the pages.
+
+Small differences to apply when coding (the design is otherwise followed as-is):
+- **Agent name:** the Create agent form also needs a **Full name** field (stored in `Users.FullName`). Show it on the Agents page.
+- **Ticket reply hint:** use "Replies appear in the customer's ticket." There is no email sending.
+- **Navbar:** menu items must not wrap onto two lines.
+- **Dashboard:** show the email in the welcome line until the profile is filled in.
+- Dashboard counts and the bell's unread count are calculated in React from data already loaded, so they need no extra endpoints.
+
+## 6. Security (kept simple but real)
 
 - Passwords hashed with BCrypt; JWT tokens expire after 1 hour.
 - `[Authorize(Roles = "...")]` on controllers; customers can only read their **own** data (check `UserId` from the token).
@@ -167,7 +180,7 @@ All four call one `AiService` that sends the ticket messages to Azure OpenAI wit
 - CORS allows only the React app's URL.
 - The agent always reviews AI suggestions before sending.
 
-## 6. Phased Plan
+## 7. Phased Plan
 
 | Phase | What we build | Done when |
 |-------|---------------|-----------|

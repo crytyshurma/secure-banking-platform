@@ -64,4 +64,4 @@ Setup instructions will be added in Phase 1.
 6. Support tickets + AI assistant
 7. Deploy to Azure
 
-Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#6-phased-plan).
+Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#7-phased-plan).

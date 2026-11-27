@@ -10,6 +10,7 @@ Project 3 of the WM Joiners pre-joining assessment: a secure banking web app plu
 - **Admins**: approve/reject applications, verify KYC, create agent accounts, manage products. One admin is seeded at startup.
 
 Design (folders, tables, endpoints, phases): `docs/ARCHITECTURE.md`. Update it when a design decision changes.
+UI mockups: `docs/ui/` (one PNG per screen). Before building a page, look at its mockup and match it; use `00-component-sheet-*.png` for colours, spacing and shared components.
 
 ## Most important rule: keep it simple
 

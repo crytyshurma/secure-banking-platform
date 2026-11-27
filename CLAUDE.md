@@ -32,15 +32,25 @@ The author must be able to read, understand and explain every file.
 # backend
 dotnet build backend/BankingApp.sln
 dotnet test  backend/BankingApp.sln
-dotnet run --project backend/BankingApp.Api           # Swagger at /swagger
+dotnet run --project backend/BankingApp.Api --launch-profile http   # http://localhost:5155/swagger
+dotnet tool restore                                                 # installs dotnet-ef (local tool)
 dotnet ef migrations add <Name> --project backend/BankingApp.Api
 dotnet ef database update     --project backend/BankingApp.Api
 
-# frontend (inside frontend/banking-ui)
+# frontend (inside frontend/banking-ui) — http://localhost:5173
 npm install
 npm run dev
+npm run lint
 npm run build
 ```
+
+## Where things are
+
+- `backend/BankingApp.Api/Models/` — one class per table; enums in `Enums.cs` (stored as text).
+- `backend/BankingApp.Api/Data/AppDbContext.cs` — table configuration and seeded products.
+- `frontend/banking-ui/src/index.css` — design tokens and shared styles (buttons, inputs, cards, tables, badges, banners). Reuse these classes instead of writing new CSS.
+- `frontend/banking-ui/src/api/client.js` — the single axios instance; add one `xxxApi.js` file per feature.
+- `frontend/banking-ui/src/components/StatusBadge.jsx` — use for every status pill.
 
 ## Rules
 

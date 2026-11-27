@@ -47,16 +47,42 @@ docs/                      Architecture and plan
 
 ## Getting Started
 
-Prerequisites:
+### Prerequisites
 - .NET 8 SDK
 - Node.js 20+
-- SQL Server LocalDB (or Docker) and Azurite for local Blob Storage
+- SQL Server Express **LocalDB** (from the SQL Server Express installer, choose *Download Media → LocalDB*)
+- Azurite for local Blob Storage (needed from Phase 4)
 
-Setup instructions will be added in Phase 1.
+### 1. Create the database
+```powershell
+dotnet tool restore
+dotnet ef database update --project backend/BankingApp.Api
+```
+This creates the `BankingAppDb` database on LocalDB with all tables and the four starting products.
+The connection string is in `backend/BankingApp.Api/appsettings.Development.json`.
+
+### 2. Run the API
+```powershell
+dotnet run --project backend/BankingApp.Api --launch-profile http
+```
+API: http://localhost:5155 — Swagger: http://localhost:5155/swagger
+
+### 3. Run the React app
+```powershell
+cd frontend/banking-ui
+npm install
+npm run dev
+```
+App: http://localhost:5173. The start page shows whether it can reach the API.
+
+### Tests
+```powershell
+dotnet test backend/BankingApp.sln
+```
 
 ## Roadmap
 
-1. Setup — solution, React app, database
+1. Setup — solution, React app, database ✅
 2. Auth & profile
 3. Products & applications
 4. KYC upload

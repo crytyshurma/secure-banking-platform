@@ -73,7 +73,7 @@ Request flow: **Controller → Service → AppDbContext**. Controllers only rece
 | **KycDocuments** | Id, UserId → Users, DocumentType, FileName, BlobName, Status, Remarks, CreatedAt | File itself is in Blob Storage; Status = `Pending` / `Verified` / `Rejected`; Remarks = rejection reason shown to the customer |
 | **Notifications** | Id, UserId → Users, Message, IsRead, CreatedAt | Created on every application status change (submitted, under review, approved, rejected) and when a KYC document is verified or rejected |
 | **SupportTickets** | Id, UserId → Users (customer), Subject, Status, CreatedAt | Status = `Open` / `Closed` |
-| **TicketMessages** | Id, TicketId → SupportTickets, SenderRole, Message, CreatedAt | The conversation on a ticket |
+| **TicketMessages** | Id, TicketId → SupportTickets, SenderUserId → Users, SenderRole, Message, CreatedAt | The conversation on a ticket. SenderUserId gives the agent's name; SenderRole decides the chat side |
 
 AI results are **not stored** — they are generated when the agent clicks a button.
 

@@ -108,10 +108,27 @@ public class KycService
 
         document.Status = request.Status;
         document.Remarks = request.Remarks?.Trim();
+
+        // Tell the customer, e.g. "Your Passport document was verified."
+        var name = DocumentLabel(document.DocumentType);
+        NotificationService.Add(_db, document.UserId, request.Status == KycStatus.Verified
+            ? $"Your {name} document was verified."
+            : $"Your {name} document was rejected: {document.Remarks}");
+
         await _db.SaveChangesAsync();
 
         return ToResponse(document);
     }
+
+    // "ProofOfAddress" → "Proof of Address", for messages to the customer.
+    private static string DocumentLabel(DocumentType type) => type switch
+    {
+        DocumentType.NationalId => "National ID",
+        DocumentType.DrivingLicence => "Driving Licence",
+        DocumentType.ProofOfAddress => "Proof of Address",
+        DocumentType.IncomeProof => "Income Proof",
+        _ => type.ToString()
+    };
 
     private IQueryable<KycDocument> BaseQuery() =>
         _db.KycDocuments.Include(d => d.User).ThenInclude(u => u!.Profile);

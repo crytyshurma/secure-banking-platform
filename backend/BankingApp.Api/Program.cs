@@ -40,6 +40,7 @@ builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<AdminService>();
 builder.Services.AddScoped<ApplicationService>();
 builder.Services.AddScoped<KycService>();
+builder.Services.AddScoped<NotificationService>();
 
 // Blob Storage client for KYC files. One shared instance is enough (it is thread-safe).
 builder.Services.AddSingleton<BlobService>();

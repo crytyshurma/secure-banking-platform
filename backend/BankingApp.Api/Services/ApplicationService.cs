@@ -51,6 +51,7 @@ public class ApplicationService
         };
 
         _db.Applications.Add(application);
+        NotificationService.Add(_db, userId, $"Your {product.Name} application was submitted.");
         await _db.SaveChangesAsync();
 
         return await GetByIdAsync(application.Id, userId, isAdmin: false);
@@ -112,7 +113,7 @@ public class ApplicationService
     // Admin: move an application to Under Review, Approved or Rejected.
     public async Task<ApplicationDetailResponse> UpdateStatusAsync(int id, UpdateApplicationStatusRequest request)
     {
-        var application = await _db.Applications.FindAsync(id)
+        var application = await _db.Applications.Include(a => a.Product).FirstOrDefaultAsync(a => a.Id == id)
             ?? throw new AppException("Application not found.", StatusCodes.Status404NotFound);
 
         if (request.Status == ApplicationStatus.Submitted)
@@ -128,6 +129,17 @@ public class ApplicationService
         application.Status = request.Status;
         application.Remarks = string.IsNullOrWhiteSpace(request.Remarks) ? application.Remarks : request.Remarks.Trim();
         application.UpdatedAt = DateTime.UtcNow;
+
+        // Tell the customer, e.g. "Your Personal Loan application was approved."
+        var product = application.Product!.Name;
+        var message = request.Status switch
+        {
+            ApplicationStatus.UnderReview => $"Your {product} application is now under review.",
+            ApplicationStatus.Approved => $"Your {product} application was approved.",
+            _ => $"Your {product} application was rejected: {application.Remarks}"
+        };
+        NotificationService.Add(_db, application.UserId, message);
+
         await _db.SaveChangesAsync();
 
         return await GetByIdAsync(id, application.UserId, isAdmin: true);

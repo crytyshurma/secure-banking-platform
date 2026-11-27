@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import NotificationBell from './NotificationBell';
 
 // Menu links for each role (see docs/ARCHITECTURE.md → Roles).
 const MENUS = {
@@ -41,6 +42,7 @@ export default function Navbar() {
       </nav>
 
       <div className="navbar-right">
+        {user.role === 'Customer' && <NotificationBell />}
         <span className="muted navbar-email">{user.email}</span>
         <span className="role-tag">{user.role}</span>
         <button className="btn btn-sm btn-secondary" onClick={handleLogout}>

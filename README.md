@@ -102,7 +102,7 @@ dotnet test backend/BankingApp.sln
 2. Auth & profile ✅
 3. Products & applications ✅
 4. KYC upload ✅
-5. Notifications
+5. Notifications ✅
 6. Support tickets + AI assistant
 7. Deploy to Azure
 

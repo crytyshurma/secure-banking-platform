@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getMyApplications } from '../../api/applicationApi';
 import { getMyKyc } from '../../api/kycApi';
+import { getNotifications } from '../../api/notificationApi';
 import { useAuth } from '../../auth/AuthContext';
+import { formatDateTime } from '../../utils/format';
 
 const STATUSES = [
   { key: 'Submitted', label: 'Submitted', colour: '#9ca3af' },
@@ -12,15 +14,16 @@ const STATUSES = [
 ];
 
 // Design: docs/ui/03-customer-dashboard.png
-// Latest notifications are added in Phase 5.
 export default function DashboardPage() {
   const { user } = useAuth();
   const [applications, setApplications] = useState([]);
   const [hasKyc, setHasKyc] = useState(true); // assume yes until we know, so the banner doesn't flash
+  const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
     getMyApplications().then(setApplications).catch(() => setApplications([]));
     getMyKyc().then((docs) => setHasKyc(docs.length > 0)).catch(() => {});
+    getNotifications().then((list) => setNotifications(list.slice(0, 3))).catch(() => {});
   }, []);
 
   // Count applications per status, e.g. { Approved: 2, Rejected: 1 }.
@@ -63,6 +66,20 @@ export default function DashboardPage() {
               <span className="dot" style={{ background: s.colour }} />
             </div>
             <div className="stat-value">{counts[s.key] ?? 0}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="card table-card" style={{ marginTop: 24 }}>
+        <div className="card-header">
+          <h2 className="section-title" style={{ margin: 0 }}>Latest notifications</h2>
+          <Link to="/notifications">View all</Link>
+        </div>
+        {notifications.length === 0 && <p className="muted" style={{ padding: '0 24px 8px' }}>No notifications yet.</p>}
+        {notifications.map((n) => (
+          <div key={n.id} className={`notification ${n.isRead ? '' : 'unread'}`}>
+            <span>{n.message}</span>
+            <span className="hint">{formatDateTime(n.createdAt)}</span>
           </div>
         ))}
       </div>

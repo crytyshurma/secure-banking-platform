@@ -1,5 +1,6 @@
 using BankingApp.Api.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BankingApp.Api.Data;
 
@@ -23,6 +24,18 @@ public class AppDbContext : DbContext
     {
         // Save every enum as text ("Approved") instead of a number (2).
         configurationBuilder.Properties<Enum>().HaveConversion<string>().HaveMaxLength(30);
+
+        // We always save times in UTC. This marks them as UTC again when they are read back,
+        // so the API sends "...Z" and the browser shows the correct local time.
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+    }
+
+    private class UtcDateTimeConverter : ValueConverter<DateTime, DateTime>
+    {
+        public UtcDateTimeConverter()
+            : base(value => value, value => DateTime.SpecifyKind(value, DateTimeKind.Utc))
+        {
+        }
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

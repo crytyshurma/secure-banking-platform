@@ -50,7 +50,8 @@ docs/                      Architecture and plan
 ### Prerequisites
 - .NET 8 SDK
 - Node.js 20+
-- SQL Server Express **LocalDB** (from the SQL Server Express installer, choose *Download Media → LocalDB*)
+- SQL Server 2022 Express (instance `localhost\SQLEXPRESS`): `winget install --id Microsoft.SQLServer.2022.Express --exact`
+- Optional: SQL Server Management Studio, to browse the data
 - Azurite for local Blob Storage (needed from Phase 4)
 
 ### 1. Create the database
@@ -58,7 +59,7 @@ docs/                      Architecture and plan
 dotnet tool restore
 dotnet ef database update --project backend/BankingApp.Api
 ```
-This creates the `BankingAppDb` database on LocalDB with all tables and the four starting products.
+This creates the `BankingAppDb` database on SQL Server Express with all tables and the four starting products.
 The connection string is in `backend/BankingApp.Api/appsettings.Development.json`.
 
 ### 2. Run the API

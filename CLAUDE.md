@@ -22,7 +22,7 @@ The author must be able to read, understand and explain every file.
 
 ## Stack
 
-- Backend: ASP.NET Core 8 Web API, EF Core 8, SQL Server (LocalDB or Docker locally).
+- Backend: ASP.NET Core 8 Web API, EF Core 8, SQL Server (SQL Server 2022 Express locally, instance `localhost\SQLEXPRESS`).
 - Frontend: React + Vite (JavaScript), React Router, axios.
 - Azure: Blob Storage (KYC files; Azurite locally), Azure OpenAI (AI assistant), App Service + Static Web Apps for hosting.
 

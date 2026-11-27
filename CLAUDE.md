@@ -6,7 +6,8 @@ Guidance for Claude Code working in this repository.
 
 Project 3 of the WM Joiners pre-joining assessment: a secure banking web app plus an AI assistant for support agents.
 - **Customers**: register/profile, apply for products, upload KYC, track status, get approval/rejection notifications.
-- **Agents**: review applications, handle tickets, and use AI for summary, suggested reply, sentiment, next-best actions.
+- **Agents**: handle support tickets and use AI for summary, suggested reply, sentiment, next-best actions.
+- **Admins**: approve/reject applications, verify KYC, create agent accounts, manage products. One admin is seeded at startup.
 
 Design (folders, tables, endpoints, phases): `docs/ARCHITECTURE.md`. Update it when a design decision changes.
 
@@ -44,7 +45,8 @@ npm run build
 
 - Never commit secrets. Use `dotnet user-secrets` locally; App Service settings in Azure.
 - Customers may only access their own data — read `UserId` from the JWT, never trust an id from the request body.
-- Use `[Authorize(Roles = "Customer")]` / `[Authorize(Roles = "Agent")]` on controllers.
+- Three roles: `Customer`, `Agent`, `Admin`. Use `[Authorize(Roles = "...")]` on controllers. Only Admin approves applications or verifies KYC (separation of duties).
+- Registration always creates a `Customer`; never read the role from the request. Agents are created only by an Admin.
 - Money is `decimal(18,2)`; dates are UTC.
 - KYC uploads: allow only PDF/JPG/PNG, max 5 MB; Blob container is private.
 - AI output is only a suggestion — the agent edits and sends it.

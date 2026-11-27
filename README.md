@@ -11,13 +11,18 @@ A secure banking customer web app with an AI assistant for support agents — Pr
 - Apply for banking products (accounts, cards, loans, deposits)
 - Upload KYC documents securely
 - Track application status with a full timeline
-- Receive approval / rejection notifications (in-app, email)
+- Receive approval / rejection notifications (in-app)
 
 **Part B – Agent Assist (AI)**
 - Ticket summarization
 - Suggested response generation
 - Sentiment analysis
 - Next-best-action recommendations
+
+**Admin**
+- Approve or reject applications and verify KYC documents
+- Create agent accounts and manage products
+- Separate from agents (separation of duties)
 
 ## Tech Stack
 
@@ -36,7 +41,7 @@ A secure banking customer web app with an AI assistant for support agents — Pr
 ```
 backend/BankingApp.Api     Web API: Controllers → Services → Data (EF Core)
 backend/BankingApp.Tests   xUnit tests
-frontend/banking-ui        React app (customer pages + agent pages)
+frontend/banking-ui        React app (customer, agent and admin pages)
 docs/                      Architecture and plan
 ```
 

@@ -8,7 +8,7 @@ namespace BankingApp.Tests;
 public class AdminAndProfileServiceTests
 {
     [Fact]
-    public async Task CreateAgent_CreatesActiveAgent()
+    public async Task CreateAgent_CreatesAgent()
     {
         using var db = TestData.CreateDb();
         var service = new AdminService(db);
@@ -20,21 +20,8 @@ public class AdminAndProfileServiceTests
             TemporaryPassword = "Welcome2026"
         });
 
-        Assert.Equal(UserRole.Agent, agent.Role);
-        Assert.True(agent.IsActive);
+        Assert.Equal(UserRole.Agent, db.Users.Single().Role);
         Assert.Equal("Neha Kapoor", agent.FullName);
-    }
-
-    [Fact]
-    public async Task SetActive_OnAdmin_IsNotAllowed()
-    {
-        using var db = TestData.CreateDb();
-        db.Users.Add(new User { Email = "admin@test", PasswordHash = "x", Role = UserRole.Admin });
-        await db.SaveChangesAsync();
-        var service = new AdminService(db);
-
-        await Assert.ThrowsAsync<AppException>(() =>
-            service.SetActiveAsync(db.Users.Single().Id, false));
     }
 
     [Fact]

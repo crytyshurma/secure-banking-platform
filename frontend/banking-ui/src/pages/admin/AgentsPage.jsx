@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { createAgent, getUsers, setUserActive } from '../../api/adminApi';
+import { createAgent, getAgents } from '../../api/adminApi';
 import { getErrorMessage } from '../../api/client';
 import Modal from '../../components/Modal';
-import StatusBadge from '../../components/StatusBadge';
 import { formatDate } from '../../utils/format';
 
 const EMPTY_FORM = { fullName: '', email: '', temporaryPassword: '' };
@@ -17,7 +16,7 @@ export default function AgentsPage() {
 
   async function loadAgents() {
     try {
-      setAgents(await getUsers('Agent'));
+      setAgents(await getAgents());
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -28,18 +27,6 @@ export default function AgentsPage() {
   useEffect(() => {
     loadAgents();
   }, []);
-
-  async function handleToggleActive(agent) {
-    setError('');
-    setSuccess('');
-    try {
-      await setUserActive(agent.id, !agent.isActive);
-      setSuccess(`${agent.email} has been ${agent.isActive ? 'deactivated' : 'activated'}.`);
-      await loadAgents();
-    } catch (err) {
-      setError(getErrorMessage(err));
-    }
-  }
 
   async function handleCreated(agent) {
     setShowForm(false);
@@ -64,31 +51,20 @@ export default function AgentsPage() {
               <th>Full name</th>
               <th>Email</th>
               <th>Created on</th>
-              <th>Status</th>
-              <th style={{ textAlign: 'right' }}>Action</th>
             </tr>
           </thead>
           <tbody>
             {loading && (
-              <tr><td colSpan={5} className="muted">Loading…</td></tr>
+              <tr><td colSpan={3} className="muted">Loading…</td></tr>
             )}
             {!loading && agents.length === 0 && (
-              <tr><td colSpan={5} className="muted">No agents yet. Create the first one.</td></tr>
+              <tr><td colSpan={3} className="muted">No agents yet. Create the first one.</td></tr>
             )}
             {agents.map((agent) => (
               <tr key={agent.id}>
                 <td>{agent.fullName ?? '—'}</td>
                 <td>{agent.email}</td>
                 <td>{formatDate(agent.createdAt)}</td>
-                <td><StatusBadge status={agent.isActive ? 'Active' : 'Inactive'} /></td>
-                <td style={{ textAlign: 'right' }}>
-                  <button
-                    className={`btn btn-sm ${agent.isActive ? 'btn-danger-outline' : 'btn-secondary'}`}
-                    onClick={() => handleToggleActive(agent)}
-                  >
-                    {agent.isActive ? 'Deactivate' : 'Activate'}
-                  </button>
-                </td>
               </tr>
             ))}
           </tbody>

@@ -60,19 +60,4 @@ public class AuthServiceTests
 
         Assert.Equal(401, ex.StatusCode);
     }
-
-    [Fact]
-    public async Task Login_DeactivatedUser_Fails()
-    {
-        using var db = TestData.CreateDb();
-        var service = new AuthService(db, TestData.CreateConfig());
-        await service.RegisterAsync(new RegisterRequest { Email = "a@example.com", Password = "secret123" });
-        db.Users.Single().IsActive = false;
-        await db.SaveChangesAsync();
-
-        var ex = await Assert.ThrowsAsync<AppException>(() =>
-            service.LoginAsync(new LoginRequest { Email = "a@example.com", Password = "secret123" }));
-
-        Assert.Equal(403, ex.StatusCode);
-    }
 }

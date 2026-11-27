@@ -1,14 +1,13 @@
 using BankingApp.Api.Dtos;
-using BankingApp.Api.Models;
 using BankingApp.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BankingApp.Api.Controllers;
 
-// User management. Only admins can call these endpoints.
+// Agent accounts. Only admins can call these endpoints.
 [ApiController]
-[Route("api/admin")]
+[Route("api/admin/agents")]
 [Authorize(Roles = "Admin")]
 public class AdminController : ControllerBase
 {
@@ -19,24 +18,17 @@ public class AdminController : ControllerBase
         _adminService = adminService;
     }
 
-    // GET /api/admin/users?role=Agent
-    [HttpGet("users")]
-    public async Task<ActionResult<List<UserResponse>>> GetUsers([FromQuery] UserRole? role)
+    // GET /api/admin/agents
+    [HttpGet]
+    public async Task<ActionResult<List<AgentResponse>>> GetAgents()
     {
-        return Ok(await _adminService.GetUsersAsync(role));
+        return Ok(await _adminService.GetAgentsAsync());
     }
 
     // POST /api/admin/agents
-    [HttpPost("agents")]
-    public async Task<ActionResult<UserResponse>> CreateAgent(CreateAgentRequest request)
+    [HttpPost]
+    public async Task<ActionResult<AgentResponse>> CreateAgent(CreateAgentRequest request)
     {
         return Ok(await _adminService.CreateAgentAsync(request));
-    }
-
-    // PUT /api/admin/users/5/active   body: { "isActive": false }
-    [HttpPut("users/{id:int}/active")]
-    public async Task<ActionResult<UserResponse>> SetActive(int id, SetActiveRequest request)
-    {
-        return Ok(await _adminService.SetActiveAsync(id, request.IsActive));
     }
 }

@@ -11,8 +11,6 @@ public class User
     // Used for staff (agents/admins). Customers keep their name in CustomerProfile.
     public string? FullName { get; set; }
 
-    // Inactive users cannot log in (an admin can deactivate agents).
-    public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public CustomerProfile? Profile { get; set; }

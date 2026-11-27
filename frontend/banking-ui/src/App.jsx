@@ -5,7 +5,12 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/customer/DashboardPage';
 import ProfilePage from './pages/customer/ProfilePage';
+import ProductsPage from './pages/customer/ProductsPage';
+import ApplyPage from './pages/customer/ApplyPage';
+import MyApplicationsPage from './pages/customer/MyApplicationsPage';
 import AgentsPage from './pages/admin/AgentsPage';
+import ApplicationsPage from './pages/admin/ApplicationsPage';
+import ApplicationDetailPage from './pages/admin/ApplicationDetailPage';
 import ComingSoonPage from './pages/ComingSoonPage';
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -23,8 +28,9 @@ export default function App() {
         <Route element={<ProtectedRoute roles={['Customer']} />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/products" element={<ComingSoonPage title="Products" phase={3} />} />
-          <Route path="/applications" element={<ComingSoonPage title="My Applications" phase={3} />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/apply/:productId" element={<ApplyPage />} />
+          <Route path="/applications" element={<MyApplicationsPage />} />
           <Route path="/kyc" element={<ComingSoonPage title="KYC Documents" phase={4} />} />
           <Route path="/tickets" element={<ComingSoonPage title="My Support Tickets" phase={6} />} />
         </Route>
@@ -34,9 +40,9 @@ export default function App() {
         </Route>
 
         <Route element={<ProtectedRoute roles={['Admin']} />}>
-          <Route path="/admin/applications" element={<ComingSoonPage title="Applications" phase={3} />} />
+          <Route path="/admin/applications" element={<ApplicationsPage />} />
+          <Route path="/admin/applications/:id" element={<ApplicationDetailPage />} />
           <Route path="/admin/kyc" element={<ComingSoonPage title="KYC Review" phase={4} />} />
-          <Route path="/admin/products" element={<ComingSoonPage title="Products" phase={3} />} />
           <Route path="/admin/agents" element={<AgentsPage />} />
         </Route>
       </Route>

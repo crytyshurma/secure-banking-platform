@@ -1,15 +1,12 @@
 using System.ComponentModel.DataAnnotations;
-using BankingApp.Api.Models;
 
 namespace BankingApp.Api.Dtos;
 
-public class UserResponse
+public class AgentResponse
 {
     public int Id { get; set; }
     public string Email { get; set; } = string.Empty;
     public string? FullName { get; set; }
-    public UserRole Role { get; set; }
-    public bool IsActive { get; set; }
     public DateTime CreatedAt { get; set; }
 }
 
@@ -23,9 +20,4 @@ public class CreateAgentRequest
 
     [Required, RegularExpression(PasswordRule.Pattern, ErrorMessage = PasswordRule.Message)]
     public string TemporaryPassword { get; set; } = string.Empty;
-}
-
-public class SetActiveRequest
-{
-    public bool IsActive { get; set; }
 }

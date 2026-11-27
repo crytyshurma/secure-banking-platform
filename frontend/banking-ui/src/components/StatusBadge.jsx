@@ -8,16 +8,10 @@ const COLOURS = {
   // KYC document
   Pending: 'amber',
   Verified: 'green',
-  // Ticket
-  Open: 'blue',
-  Closed: 'grey',
   // Sentiment
   Positive: 'green',
   Neutral: 'grey',
   Negative: 'red',
-  // User
-  Active: 'green',
-  Inactive: 'grey',
 };
 
 // "UnderReview" → "Under Review"

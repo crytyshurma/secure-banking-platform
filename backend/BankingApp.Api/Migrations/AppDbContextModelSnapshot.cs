@@ -191,9 +191,6 @@ namespace BankingApp.Api.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -213,7 +210,6 @@ namespace BankingApp.Api.Migrations
                         {
                             Id = 1,
                             Description = "Everyday account with 3.5% interest p.a., free debit card and no minimum balance for the first year.",
-                            IsActive = true,
                             Name = "Savings Account",
                             Type = "SavingsAccount"
                         },
@@ -221,7 +217,6 @@ namespace BankingApp.Api.Migrations
                         {
                             Id = 2,
                             Description = "Lifetime-free card with up to ₹3,00,000 limit, 1% cashback on all spends and 45 days interest-free credit.",
-                            IsActive = true,
                             Name = "Credit Card",
                             Type = "CreditCard"
                         },
@@ -229,7 +224,6 @@ namespace BankingApp.Api.Migrations
                         {
                             Id = 3,
                             Description = "Unsecured loan from ₹50,000 to ₹10,00,000 for up to 5 years, starting at 10.5% p.a.",
-                            IsActive = true,
                             Name = "Personal Loan",
                             Type = "PersonalLoan"
                         },
@@ -237,7 +231,6 @@ namespace BankingApp.Api.Migrations
                         {
                             Id = 4,
                             Description = "Lock in up to 7.1% p.a. for 1 to 5 years. Minimum deposit ₹10,000.",
-                            IsActive = true,
                             Name = "Fixed Deposit",
                             Type = "FixedDeposit"
                         });
@@ -253,11 +246,6 @@ namespace BankingApp.Api.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
 
                     b.Property<string>("Subject")
                         .IsRequired()
@@ -329,9 +317,6 @@ namespace BankingApp.Api.Migrations
                     b.Property<string>("FullName")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()

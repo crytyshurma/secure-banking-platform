@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BankingApp.Api.Services;
 
-// Admin-only actions on user accounts: list users, create agents, activate/deactivate.
+// Admin-only actions on agent accounts: list them and create new ones.
 public class AdminService
 {
     private readonly AppDbContext _db;
@@ -16,20 +16,17 @@ public class AdminService
         _db = db;
     }
 
-    public async Task<List<UserResponse>> GetUsersAsync(UserRole? role)
+    public async Task<List<AgentResponse>> GetAgentsAsync()
     {
-        var query = _db.Users.AsQueryable();
-        if (role != null)
-            query = query.Where(u => u.Role == role);
-
-        return await query
+        return await _db.Users
+            .Where(u => u.Role == UserRole.Agent)
             .OrderByDescending(u => u.CreatedAt)
             .Select(u => ToResponse(u))
             .ToListAsync();
     }
 
     // Agents can't sign up themselves; an admin creates them with a temporary password.
-    public async Task<UserResponse> CreateAgentAsync(CreateAgentRequest request)
+    public async Task<AgentResponse> CreateAgentAsync(CreateAgentRequest request)
     {
         var email = AuthService.NormalizeEmail(request.Email);
 
@@ -49,27 +46,11 @@ public class AdminService
         return ToResponse(agent);
     }
 
-    public async Task<UserResponse> SetActiveAsync(int userId, bool isActive)
-    {
-        var user = await _db.Users.FindAsync(userId)
-            ?? throw new AppException("User not found.", StatusCodes.Status404NotFound);
-
-        // Protects against an admin locking every admin out of the system.
-        if (user.Role == UserRole.Admin)
-            throw new AppException("Admin accounts can't be deactivated here.");
-
-        user.IsActive = isActive;
-        await _db.SaveChangesAsync();
-        return ToResponse(user);
-    }
-
-    private static UserResponse ToResponse(User user) => new()
+    private static AgentResponse ToResponse(User user) => new()
     {
         Id = user.Id,
         Email = user.Email,
         FullName = user.FullName,
-        Role = user.Role,
-        IsActive = user.IsActive,
         CreatedAt = user.CreatedAt
     };
 }

@@ -7,7 +7,7 @@ Guidance for Claude Code working in this repository.
 Project 3 of the WM Joiners pre-joining assessment: a secure banking web app plus an AI assistant for support agents.
 - **Customers**: register/profile, apply for products, upload KYC, track status, get approval/rejection notifications.
 - **Agents**: handle support tickets and use AI for summary, suggested reply, sentiment, next-best actions.
-- **Admins**: approve/reject applications, verify KYC, create agent accounts, manage products. One admin is seeded at startup.
+- **Admins**: approve/reject applications, verify KYC, create agent accounts. One admin is seeded at startup.
 
 Design (folders, tables, endpoints, phases): `docs/ARCHITECTURE.md`. Update it when a design decision changes.
 UI mockups: `docs/ui/` (one PNG per screen). Before building a page, look at its mockup and match it; use `00-component-sheet-*.png` for colours, spacing and shared components.
@@ -19,6 +19,7 @@ The author must be able to read, understand and explain every file.
 - Flow is always **Controller → Service → AppDbContext**.
 - Short methods, clear names, a brief comment where the "why" isn't obvious.
 - Add a library only when it clearly saves effort (e.g. BCrypt, Azure SDKs, axios).
+- Build only what the problem statement needs (see `docs/ARCHITECTURE.md` §8). Don't add extra features (product management, user deactivation, ticket statuses, search, email, password reset) unless the user asks.
 
 ## Stack
 

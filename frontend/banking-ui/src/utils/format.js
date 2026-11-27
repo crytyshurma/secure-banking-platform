@@ -7,3 +7,24 @@ export function formatDate(value) {
     year: 'numeric',
   });
 }
+
+// 300000 → "₹3,00,000" (Indian digit grouping). Empty amount → "—".
+export function formatAmount(value) {
+  if (value == null) return '—';
+  return '₹' + Number(value).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+}
+
+// Short category shown above each product name.
+export const PRODUCT_CATEGORY = {
+  SavingsAccount: 'Account',
+  CreditCard: 'Card',
+  PersonalLoan: 'Loan',
+  FixedDeposit: 'Deposit',
+};
+
+// What the amount means for each product (savings accounts have no amount).
+export const AMOUNT_LABEL = {
+  CreditCard: 'Requested card limit',
+  PersonalLoan: 'Loan amount',
+  FixedDeposit: 'Deposit amount',
+};

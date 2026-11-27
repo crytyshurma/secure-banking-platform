@@ -21,7 +21,7 @@ A secure banking customer web app with an AI assistant for support agents — Pr
 
 **Admin**
 - Approve or reject applications and verify KYC documents
-- Create agent accounts and manage products
+- Create agent accounts
 - Separate from agents (separation of duties)
 
 ## Tech Stack
@@ -94,7 +94,7 @@ dotnet test backend/BankingApp.sln
 
 1. Setup — solution, React app, database ✅
 2. Auth & profile ✅
-3. Products & applications
+3. Products & applications ✅
 4. KYC upload
 5. Notifications
 6. Support tickets + AI assistant

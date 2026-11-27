@@ -55,9 +55,6 @@ public class AuthService
         if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             throw new AppException("Invalid email or password.", StatusCodes.Status401Unauthorized);
 
-        if (!user.IsActive)
-            throw new AppException("Your account has been deactivated. Please contact the bank.", StatusCodes.Status403Forbidden);
-
         // Customers keep their name in the profile; staff have it on the user.
         var fullName = user.Role == UserRole.Customer ? user.Profile?.FullName : user.FullName;
         return CreateLoginResponse(user, fullName);

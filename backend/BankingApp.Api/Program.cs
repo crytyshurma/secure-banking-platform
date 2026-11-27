@@ -38,6 +38,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<AdminService>();
+builder.Services.AddScoped<ApplicationService>();
 
 // JWT login: every request with "Authorization: Bearer <token>" is checked here.
 // The secret key comes from user-secrets locally / App Service settings on Azure.

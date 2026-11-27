@@ -41,9 +41,3 @@ public enum KycStatus
     Verified,
     Rejected
 }
-
-public enum TicketStatus
-{
-    Open,
-    Closed
-}

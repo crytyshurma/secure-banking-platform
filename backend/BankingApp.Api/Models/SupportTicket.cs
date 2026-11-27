@@ -9,7 +9,6 @@ public class SupportTicket
     public int UserId { get; set; }
 
     public string Subject { get; set; } = string.Empty;
-    public TicketStatus Status { get; set; } = TicketStatus.Open;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public User? User { get; set; }

@@ -15,7 +15,6 @@ const MENUS = {
   Admin: [
     { to: '/admin/applications', label: 'Applications' },
     { to: '/admin/kyc', label: 'KYC Review' },
-    { to: '/admin/products', label: 'Products' },
     { to: '/admin/agents', label: 'Agents' },
   ],
 };

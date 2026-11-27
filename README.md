@@ -1,6 +1,6 @@
 # Secure Banking Platform
 
-A secure banking customer web app with an AI assistant for support agents.
+A secure banking customer web app with an AI assistant for support agents — Project 3 of the WM Joiners pre-joining assessment.
 
 > **Status:** Planning. No feature code yet — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the proposed design and phased plan.
 
@@ -25,38 +25,38 @@ A secure banking customer web app with an AI assistant for support agents.
 |-------|------------|
 | API | ASP.NET Core 8 Web API |
 | Data | SQL Server, Entity Framework Core 8 |
-| Frontend | React, TypeScript, Vite |
+| Frontend | React, Vite, React Router, axios |
+| Auth | JWT + BCrypt password hashing |
 | File storage | Azure Blob Storage (KYC documents) |
 | AI | Azure OpenAI |
-| Secrets / Ops | Azure Key Vault, Application Insights |
+| Hosting | Azure App Service (API), Azure Static Web Apps (UI) |
 
 ## Repository Layout
 
 ```
-backend/    ASP.NET Core solution (Api, Application, Domain, Infrastructure, Worker, tests)
-frontend/   customer-portal and agent-console React apps
-infra/      Bicep templates for Azure resources
-docs/       Architecture and decision records
+backend/BankingApp.Api     Web API: Controllers → Services → Data (EF Core)
+backend/BankingApp.Tests   xUnit tests
+frontend/banking-ui        React app (customer pages + agent pages)
+docs/                      Architecture and plan
 ```
 
 ## Getting Started
 
-Prerequisites (once implementation begins):
+Prerequisites:
 - .NET 8 SDK
 - Node.js 20+
-- Docker (SQL Server and Azurite for local development)
+- SQL Server LocalDB (or Docker) and Azurite for local Blob Storage
 
-Setup instructions will be added in Phase 0.
+Setup instructions will be added in Phase 1.
 
 ## Roadmap
 
-0. Foundation — solution skeleton, CI, local dev environment
-1. Identity & customer profiles
-2. Products & applications
-3. KYC document upload
-4. Back-office review & notifications
-5. Support tickets
-6. Agent Assist AI features
-7. Hardening & Azure deployment
+1. Setup — solution, React app, database
+2. Auth & profile
+3. Products & applications
+4. KYC upload
+5. Notifications
+6. Support tickets + AI assistant
+7. Deploy to Azure
 
 Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#6-phased-plan).

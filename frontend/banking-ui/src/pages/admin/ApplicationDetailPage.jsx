@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getApplication, updateApplicationStatus } from '../../api/applicationApi';
 import { getErrorMessage } from '../../api/client';
+import { openKycFile } from '../../api/kycApi';
 import Modal from '../../components/Modal';
 import StatusBadge from '../../components/StatusBadge';
-import { formatAmount, formatDate } from '../../utils/format';
+import { DOCUMENT_TYPES, formatAmount, formatDate } from '../../utils/format';
 
 // Design: docs/ui/14b-admin-application-detail.png and 14c (reject confirmation).
-// The customer's KYC documents are added to this page in Phase 4.
 export default function ApplicationDetailPage() {
   const { id } = useParams();
   const [application, setApplication] = useState(null);
@@ -39,6 +39,14 @@ export default function ApplicationDetailPage() {
     } finally {
       setSaving(false);
       setConfirmReject(false);
+    }
+  }
+
+  async function handleViewDocument(documentId) {
+    try {
+      await openKycFile(documentId);
+    } catch (err) {
+      setError(getErrorMessage(err));
     }
   }
 
@@ -95,32 +103,52 @@ export default function ApplicationDetailPage() {
           </div>
         </div>
 
-        <div className="card">
-          <h2 className="section-title">Decision</h2>
-          {isDecided ? (
-            <>
-              <p>This application was <strong>{application.status.toLowerCase()}</strong>.</p>
-              <p className="muted">Remarks: {application.remarks ?? '—'}</p>
-            </>
-          ) : (
-            <>
-              <div className="form-field">
-                <label className="form-label" htmlFor="remarks">Remarks</label>
-                <textarea id="remarks" className="input" maxLength={500}
-                          value={remarks} onChange={(e) => setRemarks(e.target.value)} />
-                <div className="hint">Shown to the customer. Required when rejecting.</div>
+        {/* Right column: KYC documents and the decision */}
+        <div>
+          <div className="card">
+            <h2 className="section-title">KYC documents</h2>
+            {application.kycDocuments.length === 0 && <p className="muted">No documents uploaded.</p>}
+            {application.kycDocuments.map((doc) => (
+              <div key={doc.id} className="document-row">
+                <div>
+                  <strong>{DOCUMENT_TYPES[doc.documentType]}</strong>
+                  <div className="hint">{doc.fileName}</div>
+                </div>
+                <div className="row-actions">
+                  <StatusBadge status={doc.status} />
+                  <button className="link-text" onClick={() => handleViewDocument(doc.id)}>View</button>
+                </div>
               </div>
-              <div className="form-actions">
-                {application.status === 'Submitted' && (
-                  <button className="btn btn-secondary" disabled={saving} onClick={() => changeStatus('UnderReview')}>
-                    Mark Under Review
-                  </button>
-                )}
-                <button className="btn btn-danger" disabled={saving} onClick={handleRejectClick}>Reject</button>
-                <button className="btn btn-success" disabled={saving} onClick={() => changeStatus('Approved')}>Approve</button>
-              </div>
-            </>
-          )}
+            ))}
+          </div>
+
+          <div className="card">
+            <h2 className="section-title">Decision</h2>
+            {isDecided ? (
+              <>
+                <p>This application was <strong>{application.status.toLowerCase()}</strong>.</p>
+                <p className="muted">Remarks: {application.remarks ?? '—'}</p>
+              </>
+            ) : (
+              <>
+                <div className="form-field">
+                  <label className="form-label" htmlFor="remarks">Remarks</label>
+                  <textarea id="remarks" className="input" maxLength={500}
+                            value={remarks} onChange={(e) => setRemarks(e.target.value)} />
+                  <div className="hint">Shown to the customer. Required when rejecting.</div>
+                </div>
+                <div className="form-actions">
+                  {application.status === 'Submitted' && (
+                    <button className="btn btn-secondary" disabled={saving} onClick={() => changeStatus('UnderReview')}>
+                      Mark Under Review
+                    </button>
+                  )}
+                  <button className="btn btn-danger" disabled={saving} onClick={handleRejectClick}>Reject</button>
+                  <button className="btn btn-success" disabled={saving} onClick={() => changeStatus('Approved')}>Approve</button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
 

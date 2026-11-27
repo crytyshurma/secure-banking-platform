@@ -42,6 +42,9 @@ public class ApplicationDetailResponse : ApplicationResponse
     public string? CustomerPhone { get; set; }
     public DateOnly? CustomerDateOfBirth { get; set; }
     public string? CustomerAddress { get; set; }
+
+    // The customer's KYC documents, so the admin can check them before deciding.
+    public List<KycDocumentResponse> KycDocuments { get; set; } = new();
 }
 
 public class UpdateApplicationStatusRequest

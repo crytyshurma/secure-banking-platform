@@ -52,7 +52,7 @@ docs/                      Architecture and plan
 - Node.js 20+
 - SQL Server 2022 Express (instance `localhost\SQLEXPRESS`): `winget install --id Microsoft.SQLServer.2022.Express --exact`
 - Optional: SQL Server Management Studio, to browse the data
-- Azurite for local Blob Storage (needed from Phase 4)
+- Azurite for local Blob Storage (downloaded automatically by `npx` the first time)
 
 ### 0. Set the local secrets (once per computer)
 Secrets are kept in .NET **user-secrets** (stored in your Windows profile, never in Git):
@@ -71,13 +71,19 @@ dotnet ef database update --project backend/BankingApp.Api
 This creates the `BankingAppDb` database on SQL Server Express with all tables and the four starting products.
 The connection string is in `backend/BankingApp.Api/appsettings.Development.json`.
 
-### 2. Run the API
+### 2. Start Azurite (local Blob Storage for KYC files)
+```powershell
+npx.cmd --yes --package azurite@3.33.0 azurite-blob --location .azurite --skipApiVersionCheck --blobHost 127.0.0.1 --blobPort 10000
+```
+Run it from the project folder and leave it open. Uploaded files are kept in `.azurite/` (not in Git).
+
+### 3. Run the API
 ```powershell
 dotnet run --project backend/BankingApp.Api --launch-profile http
 ```
 API: http://localhost:5155 — Swagger: http://localhost:5155/swagger
 
-### 3. Run the React app
+### 4. Run the React app
 ```powershell
 cd frontend/banking-ui
 npm install
@@ -95,7 +101,7 @@ dotnet test backend/BankingApp.sln
 1. Setup — solution, React app, database ✅
 2. Auth & profile ✅
 3. Products & applications ✅
-4. KYC upload
+4. KYC upload ✅
 5. Notifications
 6. Support tickets + AI assistant
 7. Deploy to Azure

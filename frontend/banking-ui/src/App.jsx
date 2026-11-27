@@ -11,6 +11,8 @@ import MyApplicationsPage from './pages/customer/MyApplicationsPage';
 import AgentsPage from './pages/admin/AgentsPage';
 import ApplicationsPage from './pages/admin/ApplicationsPage';
 import ApplicationDetailPage from './pages/admin/ApplicationDetailPage';
+import KycPage from './pages/customer/KycPage';
+import KycReviewPage from './pages/admin/KycReviewPage';
 import ComingSoonPage from './pages/ComingSoonPage';
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -31,7 +33,7 @@ export default function App() {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/apply/:productId" element={<ApplyPage />} />
           <Route path="/applications" element={<MyApplicationsPage />} />
-          <Route path="/kyc" element={<ComingSoonPage title="KYC Documents" phase={4} />} />
+          <Route path="/kyc" element={<KycPage />} />
           <Route path="/tickets" element={<ComingSoonPage title="My Support Tickets" phase={6} />} />
         </Route>
 
@@ -42,7 +44,7 @@ export default function App() {
         <Route element={<ProtectedRoute roles={['Admin']} />}>
           <Route path="/admin/applications" element={<ApplicationsPage />} />
           <Route path="/admin/applications/:id" element={<ApplicationDetailPage />} />
-          <Route path="/admin/kyc" element={<ComingSoonPage title="KYC Review" phase={4} />} />
+          <Route path="/admin/kyc" element={<KycReviewPage />} />
           <Route path="/admin/agents" element={<AgentsPage />} />
         </Route>
       </Route>

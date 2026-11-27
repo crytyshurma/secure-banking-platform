@@ -38,6 +38,9 @@ dotnet tool restore                                                 # installs d
 dotnet ef migrations add <Name> --project backend/BankingApp.Api
 dotnet ef database update     --project backend/BankingApp.Api
 
+# Azurite (local Blob Storage, needed for KYC uploads) — run from the project folder
+npx.cmd --yes --package azurite@3.33.0 azurite-blob --location .azurite --skipApiVersionCheck --blobHost 127.0.0.1 --blobPort 10000
+
 # frontend (inside frontend/banking-ui) — http://localhost:5173
 npm install
 npm run dev

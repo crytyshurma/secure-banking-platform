@@ -26,7 +26,8 @@ public static class TestData
                 ["Jwt:Key"] = JwtKey,
                 ["Jwt:Issuer"] = "test",
                 ["Jwt:Audience"] = "test",
-                ["Jwt:ExpiryMinutes"] = "60"
+                ["Jwt:ExpiryMinutes"] = "60",
+                ["BlobStorage:ConnectionString"] = "UseDevelopmentStorage=true"
             })
             .Build();
 }

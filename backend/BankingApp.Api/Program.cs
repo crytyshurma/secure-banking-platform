@@ -39,6 +39,10 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<AdminService>();
 builder.Services.AddScoped<ApplicationService>();
+builder.Services.AddScoped<KycService>();
+
+// Blob Storage client for KYC files. One shared instance is enough (it is thread-safe).
+builder.Services.AddSingleton<BlobService>();
 
 // JWT login: every request with "Authorization: Bearer <token>" is checked here.
 // The secret key comes from user-secrets locally / App Service settings on Azure.

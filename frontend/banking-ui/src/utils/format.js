@@ -22,6 +22,15 @@ export const PRODUCT_CATEGORY = {
   FixedDeposit: 'Deposit',
 };
 
+// KYC document types as the API sends them → how we show them.
+export const DOCUMENT_TYPES = {
+  Passport: 'Passport',
+  NationalId: 'National ID',
+  DrivingLicence: 'Driving Licence',
+  ProofOfAddress: 'Proof of Address',
+  IncomeProof: 'Income Proof',
+};
+
 // What the amount means for each product (savings accounts have no amount).
 export const AMOUNT_LABEL = {
   CreditCard: 'Requested card limit',

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getMyApplications } from '../../api/applicationApi';
+import { getMyKyc } from '../../api/kycApi';
 import { useAuth } from '../../auth/AuthContext';
 
 const STATUSES = [
@@ -11,13 +12,15 @@ const STATUSES = [
 ];
 
 // Design: docs/ui/03-customer-dashboard.png
-// The KYC prompt (Phase 4) and latest notifications (Phase 5) are added later.
+// Latest notifications are added in Phase 5.
 export default function DashboardPage() {
   const { user } = useAuth();
   const [applications, setApplications] = useState([]);
+  const [hasKyc, setHasKyc] = useState(true); // assume yes until we know, so the banner doesn't flash
 
   useEffect(() => {
     getMyApplications().then(setApplications).catch(() => setApplications([]));
+    getMyKyc().then((docs) => setHasKyc(docs.length > 0)).catch(() => {});
   }, []);
 
   // Count applications per status, e.g. { Approved: 2, Rejected: 1 }.
@@ -39,6 +42,16 @@ export default function DashboardPage() {
             <div>Add your name, phone, date of birth and address before applying for products.</div>
           </div>
           <Link to="/profile" className="btn btn-sm btn-primary link-button">Complete profile</Link>
+        </div>
+      )}
+
+      {!hasKyc && (
+        <div className="banner banner-info banner-with-action">
+          <div>
+            <strong>Upload KYC documents</strong>
+            <div>We need proof of identity and address to review your applications.</div>
+          </div>
+          <Link to="/kyc" className="btn btn-sm btn-primary link-button">Upload documents</Link>
         </div>
       )}
 

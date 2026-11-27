@@ -96,6 +96,16 @@ public class ApplicationService
             CustomerAddress = profile?.Address
         };
         CopyResponse(application, detail);
+
+        if (isAdmin)
+        {
+            var documents = await _db.KycDocuments
+                .Include(d => d.User).ThenInclude(u => u!.Profile)
+                .Where(d => d.UserId == application.UserId)
+                .OrderByDescending(d => d.CreatedAt)
+                .ToListAsync();
+            detail.KycDocuments = documents.Select(KycService.ToResponse).ToList();
+        }
         return detail;
     }
 

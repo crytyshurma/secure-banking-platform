@@ -184,7 +184,7 @@ Small differences to apply when coding (the design is otherwise followed as-is):
 | **1. Setup** ✅ | Create the solution, React app, DbContext, first migration, Swagger | API and React app both run locally |
 | **2. Auth & Profile** ✅ | Register, login (JWT), roles, seeded Admin, admin creates agents, profile pages | Customer registers and saves profile; Admin logs in and creates an Agent |
 | **3. Products & Applications** ✅ | Product list, apply, my applications, admin review list + detail page | Customer applies; Admin changes status |
-| **4. KYC Upload** | Upload to Blob Storage (Azurite locally), list docs, admin views and verifies | File appears in Blob container; Admin can view and verify it |
+| **4. KYC Upload** ✅ | Upload to Blob Storage (Azurite locally), list docs, admin views and verifies | File appears in Blob container; Admin can view and verify it |
 | **5. Notifications** | Notification created on each status change, notifications page, unread count on the bell | Customer sees approval/rejection message |
 | **6. Tickets + AI Assistant** | Tickets, messages, AI panel with 4 buttons | Agent sees summary, reply, sentiment, actions |
 | **7. Deploy & Polish** | Deploy API to Azure App Service, React to Azure Static Web Apps, README screenshots | App works on Azure URL |

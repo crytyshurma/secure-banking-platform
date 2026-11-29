@@ -63,6 +63,16 @@ dotnet user-secrets set "AdminSeed:Password" "<admin password: 8+ chars, a lette
 On first start the API creates the admin account **admin@securebank.local** with that password.
 To see the values later: `dotnet user-secrets list --project backend/BankingApp.Api`.
 
+### AI assistant (Azure OpenAI)
+Needed only for the four AI buttons; the rest of the app works without it. Deploy a chat model
+(e.g. `gpt-5-mini`) in an Azure OpenAI resource, then run these in your own terminal:
+```powershell
+dotnet user-secrets set "AzureOpenAI:Endpoint" "https://YOUR-RESOURCE.openai.azure.com/" --project backend/BankingApp.Api
+dotnet user-secrets set "AzureOpenAI:ApiKey" "YOUR-KEY" --project backend/BankingApp.Api
+dotnet user-secrets set "AzureOpenAI:Deployment" "gpt-5-mini" --project backend/BankingApp.Api
+```
+Restart the API afterwards. Never put the key in a file in this project.
+
 ### 1. Create the database
 ```powershell
 dotnet tool restore
@@ -103,7 +113,7 @@ dotnet test backend/BankingApp.sln
 3. Products & applications ✅
 4. KYC upload ✅
 5. Notifications ✅
-6. Support tickets + AI assistant
+6. Support tickets + AI assistant ✅
 7. Deploy to Azure
 
 Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#7-phased-plan).

@@ -14,7 +14,10 @@ import ApplicationDetailPage from './pages/admin/ApplicationDetailPage';
 import KycPage from './pages/customer/KycPage';
 import NotificationsPage from './pages/customer/NotificationsPage';
 import KycReviewPage from './pages/admin/KycReviewPage';
-import ComingSoonPage from './pages/ComingSoonPage';
+import TicketsPage from './pages/customer/TicketsPage';
+import TicketDetailPage from './pages/customer/TicketDetailPage';
+import TicketQueuePage from './pages/agent/TicketQueuePage';
+import AgentTicketPage from './pages/agent/AgentTicketPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // All pages and their URLs. Each role can only open its own pages.
@@ -36,11 +39,13 @@ export default function App() {
           <Route path="/applications" element={<MyApplicationsPage />} />
           <Route path="/kyc" element={<KycPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
-          <Route path="/tickets" element={<ComingSoonPage title="My Support Tickets" phase={6} />} />
+          <Route path="/tickets" element={<TicketsPage />} />
+          <Route path="/tickets/:id" element={<TicketDetailPage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['Agent']} />}>
-          <Route path="/agent/tickets" element={<ComingSoonPage title="Ticket Queue" phase={6} />} />
+          <Route path="/agent/tickets" element={<TicketQueuePage />} />
+          <Route path="/agent/tickets/:id" element={<AgentTicketPage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['Admin']} />}>

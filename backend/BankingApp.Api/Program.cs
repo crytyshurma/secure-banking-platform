@@ -41,6 +41,10 @@ builder.Services.AddScoped<AdminService>();
 builder.Services.AddScoped<ApplicationService>();
 builder.Services.AddScoped<KycService>();
 builder.Services.AddScoped<NotificationService>();
+builder.Services.AddScoped<TicketService>();
+
+// AI assistant. It calls Azure OpenAI over HTTP; give up if no answer after 60 seconds.
+builder.Services.AddHttpClient<AiService>(client => client.Timeout = TimeSpan.FromSeconds(60));
 
 // Blob Storage client for KYC files. One shared instance is enough (it is thread-safe).
 builder.Services.AddSingleton<BlobService>();

@@ -77,7 +77,7 @@ Request flow: **Controller → Service → AppDbContext**. Controllers only rece
 
 AI results are **not stored** — they are generated when the agent clicks a button.
 
-**Reference numbers:** applications and tickets show a friendly number in the UI, made from the `Id` — `SB-APP-{Id}` (e.g. `SB-APP-10245`) and `TCK-{Id}` (e.g. `TCK-2041`). It is formatted in the DTO, so no extra column is needed.
+**Reference numbers:** applications and tickets show a friendly number in the UI, made from the `Id` — `SB-APP-{Id}` padded to 5 digits (e.g. `SB-APP-00012`) and `TCK-{Id}` padded to 4 (e.g. `TCK-0012`). It is formatted in the DTO, so no extra column is needed.
 
 ```
 Users ─┬─ 1:1 ─ CustomerProfiles
@@ -144,7 +144,11 @@ All routes start with `/api`. Swagger UI at `/swagger` documents them.
 | POST | `/ai/tickets/{id}/sentiment` | Positive / Neutral / Negative + short reason |
 | POST | `/ai/tickets/{id}/next-actions` | 2–3 recommended next steps |
 
-All four call one `AiService` that sends the ticket messages to Azure OpenAI with a different prompt.
+All four call one `AiService`, which sends the same ticket details to Azure OpenAI (v1 chat completions API) with different instructions.
+
+- **What the model receives:** the subject, the conversation, the customer's first name, and the status and remarks of their applications and KYC documents. It does **not** receive email, phone, address or date of birth. Text typed into messages is sent as written.
+- **Safety:** ticket text is wrapped in `<ticket>` tags and the model is told to treat it as data, not instructions. Output is only shown to the agent.
+- **Settings:** `AzureOpenAI:Endpoint`, `AzureOpenAI:ApiKey`, `AzureOpenAI:Deployment`. Without them the buttons show "AI is not configured".
 
 ### Admin (Admin only)
 | Method | Route | Purpose |
@@ -186,7 +190,7 @@ Small differences to apply when coding (the design is otherwise followed as-is):
 | **3. Products & Applications** ✅ | Product list, apply, my applications, admin review list + detail page | Customer applies; Admin changes status |
 | **4. KYC Upload** ✅ | Upload to Blob Storage (Azurite locally), list docs, admin views and verifies | File appears in Blob container; Admin can view and verify it |
 | **5. Notifications** ✅ | Notification created on each status change, notifications page, unread count on the bell | Customer sees approval/rejection message |
-| **6. Tickets + AI Assistant** | Tickets, messages, AI panel with 4 buttons | Agent sees summary, reply, sentiment, actions |
+| **6. Tickets + AI Assistant** ✅ | Tickets, messages, AI panel with 4 buttons | Agent sees summary, reply, sentiment, actions |
 | **7. Deploy & Polish** | Deploy API to Azure App Service, React to Azure Static Web Apps, README screenshots | App works on Azure URL |
 
 ## 8. Scope check (problem statement → what we build)

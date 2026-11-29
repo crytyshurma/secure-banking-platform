@@ -81,3 +81,6 @@ desktop.ini
 
 # Azurite (local Blob Storage emulator) data
 .azurite/
+
+# Local test logins (never commit)
+TEST_ACCOUNTS.md

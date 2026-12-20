@@ -23,9 +23,9 @@ The author must be able to read, understand and explain every file.
 
 ## Stack
 
-- Backend: ASP.NET Core 8 Web API, EF Core 8, SQL Server (SQL Server 2022 Express locally, instance `localhost\SQLEXPRESS`).
+- Backend: ASP.NET Core 10 Web API (.NET 10 LTS), EF Core 10, SQL Server (SQL Server 2022 Express locally, instance `localhost\SQLEXPRESS`).
 - Frontend: React + Vite (JavaScript), React Router, axios.
-- Azure: Blob Storage (KYC files; Azurite locally), Azure OpenAI (AI assistant), App Service + Static Web Apps for hosting.
+- Azure: Blob Storage (KYC files; Azurite locally), Azure OpenAI (AI assistant). The app is not deployed; deployment is optional and not part of the brief.
 
 ## Commands
 
@@ -66,7 +66,7 @@ npm run build
 
 ## Rules
 
-- Never commit secrets. Use `dotnet user-secrets` locally; App Service settings in Azure.
+- Never commit secrets. Use `dotnet user-secrets` locally.
 - Customers may only access their own data — read `UserId` from the JWT, never trust an id from the request body.
 - Three roles: `Customer`, `Agent`, `Admin`. Use `[Authorize(Roles = "...")]` on controllers. Only Admin approves applications or verifies KYC (separation of duties).
 - Registration always creates a `Customer`; never read the role from the request. Agents are created only by an Admin.

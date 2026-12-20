@@ -5,7 +5,7 @@ Project 3 of the WM Joiners pre-joining assessment. The goal is a **simple, easy
 ## 1. Overview
 
 ```
-React app  ──►  ASP.NET Core 8 Web API  ──►  SQL Server (EF Core)
+React app  ──►  ASP.NET Core 10 Web API ──►  SQL Server (EF Core)
  (customer,           │
   agent and           ├──►  Azure Blob Storage   (KYC files)
   admin pages)        └──►  Azure OpenAI         (AI assistant)
@@ -191,7 +191,7 @@ Small differences to apply when coding (the design is otherwise followed as-is):
 | **4. KYC Upload** ✅ | Upload to Blob Storage (Azurite locally), list docs, admin views and verifies | File appears in Blob container; Admin can view and verify it |
 | **5. Notifications** ✅ | Notification created on each status change, notifications page, unread count on the bell | Customer sees approval/rejection message |
 | **6. Tickets + AI Assistant** ✅ | Tickets, messages, AI panel with 4 buttons | Agent sees summary, reply, sentiment, actions |
-| **7. Deploy & Polish** | Deploy API to Azure App Service, React to Azure Static Web Apps, README screenshots | App works on Azure URL |
+| **7. Deploy & Polish** | Optional, not required by the brief: deploy to Azure. README screenshots | App runs on an Azure URL |
 
 ## 8. Scope check (problem statement → what we build)
 

@@ -2,7 +2,7 @@
 
 A secure banking customer web app with an AI assistant for support agents — Project 3 of the WM Joiners pre-joining assessment.
 
-> **Status:** Planning. No feature code yet — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the proposed design and phased plan.
+> **Status:** All features from the brief are built and tested (35 automated tests). The design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment to Azure is optional and not done yet.
 
 ## Features
 
@@ -10,7 +10,7 @@ A secure banking customer web app with an AI assistant for support agents — Pr
 - Register and create a customer profile
 - Apply for banking products (accounts, cards, loans, deposits)
 - Upload KYC documents securely
-- Track application status with a full timeline
+- Track application status (status badges and the reviewer's remarks)
 - Receive approval / rejection notifications (in-app)
 
 **Part B – Agent Assist (AI)**
@@ -24,17 +24,58 @@ A secure banking customer web app with an AI assistant for support agents — Pr
 - Create agent accounts
 - Separate from agents (separation of duties)
 
+## Screenshots
+
+**Customer**
+
+| Login | Register |
+|---|---|
+| ![Login](docs/screenshots/01-login.jpg) | ![Register](docs/screenshots/02-register.jpg) |
+
+| Dashboard | Profile |
+|---|---|
+| ![Dashboard](docs/screenshots/03-customer-dashboard.jpg) | ![Profile](docs/screenshots/04-customer-profile.jpg) |
+
+| Products | Apply for a product |
+|---|---|
+| ![Products](docs/screenshots/05-customer-products.jpg) | ![Apply](docs/screenshots/06-customer-apply.jpg) |
+
+| My applications | KYC documents |
+|---|---|
+| ![My applications](docs/screenshots/07-customer-applications.jpg) | ![KYC documents](docs/screenshots/08-customer-kyc.jpg) |
+
+| Notifications | Support tickets |
+|---|---|
+| ![Notifications](docs/screenshots/09-customer-notifications.jpg) | ![Support tickets](docs/screenshots/10-customer-tickets.jpg) |
+
+**Support ticket chat (customer view)**
+
+![Ticket chat](docs/screenshots/11-customer-ticket-chat.jpg)
+
+**Support agent**
+
+| Ticket queue | Ticket page with the AI Assistant panel |
+|---|---|
+| ![Ticket queue](docs/screenshots/12-agent-ticket-queue.jpg) | ![Agent ticket page](docs/screenshots/13-agent-ticket-ai-panel.jpg) |
+
+**Admin**
+
+| Applications | Application detail and decision |
+|---|---|
+| ![Applications](docs/screenshots/14-admin-applications.jpg) | ![Application detail](docs/screenshots/15-admin-application-detail.jpg) |
+
+![KYC review](docs/screenshots/16-admin-kyc-review.jpg)
+
 ## Tech Stack
 
 | Layer | Technology |
 |-------|------------|
-| API | ASP.NET Core 8 Web API |
-| Data | SQL Server, Entity Framework Core 8 |
+| API | ASP.NET Core 10 Web API (.NET 10 LTS) |
+| Data | SQL Server, Entity Framework Core 10 |
 | Frontend | React, Vite, React Router, axios |
 | Auth | JWT + BCrypt password hashing |
 | File storage | Azure Blob Storage (KYC documents) |
 | AI | Azure OpenAI |
-| Hosting | Azure App Service (API), Azure Static Web Apps (UI) |
 
 ## Repository Layout
 
@@ -48,7 +89,7 @@ docs/                      Architecture and plan
 ## Getting Started
 
 ### Prerequisites
-- .NET 8 SDK
+- .NET 10 SDK
 - Node.js 20+
 - SQL Server 2022 Express (instance `localhost\SQLEXPRESS`): `winget install --id Microsoft.SQLServer.2022.Express --exact`
 - Optional: SQL Server Management Studio, to browse the data
@@ -99,7 +140,18 @@ cd frontend/banking-ui
 npm install
 npm run dev
 ```
-App: http://localhost:5173. The start page shows whether it can reach the API.
+App: http://localhost:5173
+
+By default KYC files go to the local Azurite emulator. To use a real Azure storage account instead, save its
+connection string with `dotnet user-secrets set "BlobStorage:ConnectionString" "<connection string>" --project backend/BankingApp.Api`.
+
+## Try it
+
+1. Log in as **admin@securebank.local** with the password you set in step 0.
+2. **Agents → Create agent** to add a support agent.
+3. Log out, **Register** as a customer, complete your **Profile**, upload a document under **KYC Documents**, and apply for a product.
+4. Log in as admin again: **KYC Review** (verify or reject) and **Applications** (approve or reject). The customer sees a notification for each decision.
+5. As the customer, open **Support → New ticket**. Log in as the agent, open the ticket from the **Ticket Queue**, and use the four **AI Assistant** buttons (needs the Azure OpenAI settings above).
 
 ### Tests
 ```powershell
@@ -114,6 +166,6 @@ dotnet test backend/BankingApp.sln
 4. KYC upload ✅
 5. Notifications ✅
 6. Support tickets + AI assistant ✅
-7. Deploy to Azure
+7. Deploy to Azure (optional; not required by the brief, not done yet)
 
 Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#7-phased-plan).
